@@ -1,0 +1,38 @@
+[project]
+name = "mp3-to-sheet"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ffmpeg>=1.4",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.poe.tasks.lint]
+cmd = "ruff check ${paths}"
+args = [{ name = "paths", positional = true, multiple = true, default = "." }]
+
+[tool.poe.tasks.format]
+cmd = "ruff format ${paths}"
+args = [{ name = "paths", positional = true, multiple = true, default = "." }]
+
+[tool.poe.tasks.format-check]
+cmd = "ruff format --check ${paths}"
+args = [{ name = "paths", positional = true, multiple = true, default = "." }]
+
+[tool.poe.tasks.fix]
+cmd = "ruff check --fix ${paths}"
+args = [{ name = "paths", positional = true, multiple = true, default = "." }]
+
+[tool.poe.tasks.test]
+cmd = "pytest -q"
+
+[tool.poe.tasks.check]
+sequence = ["lint", "format-check", "test"]

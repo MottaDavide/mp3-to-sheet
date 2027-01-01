@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-commit: lint + format check sui .py in stage (backend/), poi i test.
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root/backend" || exit 1
+
+RUN="uv run --no-sync"
+
+# .py in stage sotto backend/, con path relativi a backend/
+staged=$(git diff --cached -z --name-only --diff-filter=ACM -- 'backend/*.py' | sed -z 's|^backend/||' | tr '\0' '\n')
+
+if [ -n "$staged" ]; then
+  echo "pre-commit: lint"
+  git diff --cached -z --name-only --diff-filter=ACM -- 'backend/*.py' | sed -z 's|^backend/||' \
+    | xargs -0 $RUN poe lint || exit 1
+  echo "pre-commit: format-check"
+  git diff --cached -z --name-only --diff-filter=ACM -- 'backend/*.py' | sed -z 's|^backend/||' \
+    | xargs -0 $RUN poe format-check || exit 1
+fi
+
+echo "pre-commit: test"
+$RUN poe test || exit 1
