@@ -42,6 +42,6 @@ Nota: in `pyproject.toml` la dipendenza `ffmpeg` è un pacchetto PyPI, non il bi
 
 ## Modo di lavorare
 
-- **Spezza i problemi** in passi piccoli e verificabili (i subtask del brief hanno già sotto-task). Se vengono chieste più task indipendenti, usa **sub-agent in parallelo**.
+- **Spezza i problemi** in passi piccoli e verificabili (i subtask del brief hanno già sotto-task). Se vengono chieste più task indipendenti, usa **sub-agent in parallelo**, ognuno su un proprio git worktree (see [../CLAUDE.md](../CLAUDE.md)).
 - **Meno è meglio**: la soluzione più semplice che funziona, nessuna astrazione o configurabilità non richiesta, niente over-engineering.
 - **Tieni aggiornati** questo file e `docs/skills/PROJECT_BRIEF.md` man mano che emergono scoperte, decisioni, risultati di gate o nuovi riferimenti allo stato dell'arte (es. stato dei subtask, comandi nuovi, moduli creati, metriche misurate).
