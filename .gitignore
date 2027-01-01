@@ -4,10 +4,4 @@ __pycache__/
 build/
 dist/
 wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# data
-backend/data/records/*
+*.egg-infos
